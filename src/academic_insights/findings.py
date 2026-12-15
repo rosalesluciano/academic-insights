@@ -57,6 +57,27 @@ def _num(valor: float) -> str:
     return f"{valor:.2f}".replace(".", ",")
 
 
+def _p_valor(p: float) -> str:
+    """Formatea un p-valor: «p < 0,001» si es muy chico, «p = 0,04» si no.
+
+    Un p redondeado a dos decimales daría «p = 0,00», que se lee como cero exacto;
+    para los valores por debajo de 0,001 se informa la cota «p < 0,001».
+    """
+    if p != p:  # NaN
+        return "p no definida"
+    if p < 0.001:
+        return "p < 0,001"
+    texto = _num(p)
+    if texto == "0,00":
+        texto = f"{p:.3f}".replace(".", ",")
+    return f"p = {texto}"
+
+
+def _minuscula_inicial(texto: str) -> str:
+    """Pasa a minúscula la primera letra, para encadenar el texto tras una coma."""
+    return texto[:1].lower() + texto[1:]
+
+
 def _desviacion(df: pd.DataFrame, grade: str = "G3") -> float:
     """Desviación estándar muestral de una nota, reutilizando `stats.descriptive`."""
     return float(stats.descriptive(df[grade])["desviación estándar"])
@@ -108,7 +129,7 @@ def _ausencias(df: pd.DataFrame, nombre: str) -> Finding:
     if respaldado:
         texto = (
             f"{TEXTO_AUSENCIAS} En {nombre}, Spearman rho = "
-            f"{_num(evidencia['rho_spearman'])} (p = {_num(evidencia['p_spearman'])}), "
+            f"{_num(evidencia['rho_spearman'])} ({_p_valor(evidencia['p_spearman'])}), "
             f"n = {evidencia['n']}."
         )
     else:
@@ -116,7 +137,7 @@ def _ausencias(df: pd.DataFrame, nombre: str) -> Finding:
             f"En {nombre}, no se encontró una asociación estadísticamente significativa "
             "entre la cantidad de ausencias y los resultados "
             f"(Spearman rho = {_num(evidencia['rho_spearman'])}, "
-            f"p = {_num(evidencia['p_spearman'])}, n = {evidencia['n']})."
+            f"{_p_valor(evidencia['p_spearman'])}, n = {evidencia['n']})."
         )
     return Finding(
         titulo=f"Ausencias y rendimiento ({nombre})",
@@ -141,9 +162,9 @@ def _tiempo_estudio(df: pd.DataFrame, nombre: str) -> Finding:
     if respaldado:
         # `interpretación` aporta la fuerza y la advertencia de causalidad.
         texto = (
-            f"En {nombre}, {corr['interpretación']} "
+            f"En {nombre}, {_minuscula_inicial(corr['interpretación'])} "
             f"Tiempo de estudio y calificaciones: Spearman rho = "
-            f"{_num(evidencia['rho_spearman'])}, p = {_num(evidencia['p_spearman'])}, "
+            f"{_num(evidencia['rho_spearman'])}, {_p_valor(evidencia['p_spearman'])}, "
             f"n = {evidencia['n']}."
         )
     else:
@@ -151,7 +172,7 @@ def _tiempo_estudio(df: pd.DataFrame, nombre: str) -> Finding:
             f"En {nombre}, no se encontró una asociación estadísticamente significativa "
             "entre el tiempo de estudio y los resultados "
             f"(Spearman rho = {_num(evidencia['rho_spearman'])}, "
-            f"p = {_num(evidencia['p_spearman'])}, n = {evidencia['n']}). {CAUTION}"
+            f"{_p_valor(evidencia['p_spearman'])}, n = {evidencia['n']}). {CAUTION}"
         )
     return Finding(
         titulo=f"Tiempo de estudio y rendimiento ({nombre})",
@@ -179,8 +200,8 @@ def _g1_g3(df: pd.DataFrame, nombre: str) -> Finding:
     else:
         texto = (
             f"En {nombre}, la nota del primer período y la nota final no muestran una "
-            f"relación fuerte (Pearson r = {_num(r)}, p = {_num(evidencia['p_pearson'])}, "
-            f"n = {evidencia['n']})."
+            f"relación fuerte (Pearson r = {_num(r)}, "
+            f"{_p_valor(evidencia['p_pearson'])}, n = {evidencia['n']})."
         )
     return Finding(
         titulo=f"Nota del primer período y nota final ({nombre})",

@@ -116,3 +116,24 @@ def test_every_finding_carries_the_numbers_behind_it():
     for hallazgo in findings(load_subject("mat"), load_subject("por")):
         assert isinstance(hallazgo.evidencia, dict)
         assert hallazgo.evidencia
+
+
+def test_small_p_values_render_as_an_inequality_and_never_as_zero():
+    lista = findings(load_subject("mat"), load_subject("por"))
+    assert "p = 0,00" not in " ".join(hallazgo.texto for hallazgo in lista)
+
+    respaldados = [
+        hallazgo for hallazgo in lista if hallazgo.evidencia.get("p_spearman", 1.0) < 0.001
+    ]
+    assert respaldados, "los datos reales deberían producir algún p < 0,001"
+    for hallazgo in respaldados:
+        assert "p < 0,001" in hallazgo.texto
+
+
+def test_study_time_wording_lowercases_correlation_after_the_subject():
+    lista = findings(load_subject("mat"), load_subject("por"))
+    estudio = [hallazgo for hallazgo in lista if "Tiempo de estudio" in hallazgo.titulo]
+    assert len(estudio) == 2
+    for hallazgo in estudio:
+        assert ", Correlación" not in hallazgo.texto
+        assert "correlación positiva" in hallazgo.texto or "correlación negativa" in hallazgo.texto
