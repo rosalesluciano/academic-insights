@@ -22,13 +22,13 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 3. Modo: el agente escribe có
 |---|---|---|---|---|---|
 | T1 | Estructura, dataset UCI, diccionario de variables y carga (`data.py`) | S1, S3, S9 | agente | hecha (7 tests) | ver commit inicial |
 | T2 | Informe de calidad de datos (`quality.py`) | S3 | agente | hecha (5 tests) | ver commit inicial |
-| T3 | Estadística descriptiva y comparación de asignaturas (`stats.py`) | S2, S4 | agente | pendiente | — |
-| T4 | Correlaciones Pearson/Spearman y matriz (`correlations.py`) | S5 | agente | pendiente | — |
-| T5 | Comparación de grupos (`groups.py`) | S6 | agente | pendiente | — |
-| T6 | Hallazgos respaldados por evidencia (`findings.py`) | S7 | agente | pendiente | — |
-| T7 | Extensión ML con y sin G1/G2 (`model.py`) | S8 | agente | pendiente | — |
-| T8 | Gráficos y dashboard Streamlit | S2, S6, S10 | agente | pendiente | — |
-| T9 | Notebook EDA, README, limitaciones, capturas | S9, S10 | agente + usuario | pendiente | — |
+| T3 | Estadística descriptiva y comparación de asignaturas (`stats.py`) | S2, S4 | agente | hecha (9 tests) | `f0ce0b1` |
+| T4 | Correlaciones Pearson/Spearman y matriz (`correlations.py`) | S5 | agente | hecha (9 tests) | `ec4031a` |
+| T5 | Comparación de grupos (`groups.py`) | S6 | agente | hecha (7 tests) | `32324c7` |
+| T6 | Hallazgos respaldados por evidencia (`findings.py`) | S7 | agente | hecha (10 tests) | `17875a4`, `aa71519` |
+| T7 | Extensión ML con y sin G1/G2 (`model.py`) | S8 | agente | hecha (9 tests) | `91e4514` |
+| T8 | Gráficos y dashboard Streamlit | S2, S6, S10 | agente | hecha (13+2 tests) | `59e5d00`, `aa71519` |
+| T9 | Notebook EDA, README, limitaciones, capturas | S9, S10 | agente + usuario | hecha; capturas pendientes del usuario | `5e0eac7` |
 
 ## Log
 
@@ -37,3 +37,6 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 3. Modo: el agente escribe có
 - **L3** — Dataset descargado de UCI (`student+performance.zip`): `student-mat.csv` 395 filas, `student-por.csv` 649 filas, separador `;`, 33 columnas. Hallazgo previo: hay estudiantes con G3 = 0; en escala 0–20 probablemente significa que no rindieron. Se informa como hallazgo de calidad y los análisis permiten excluirlos (decisión del agente, se documenta).
 - **L4** — Evidencia T1–T2: mat 395×33, por 649×33, sin faltantes ni duplicados ni valores fuera de rango; G3 = 0 en 38 (mat) y 15 (por), casi todos con G1 > 0 → no rindieron el final; 382 estudiantes en ambos archivos (coincide con UCI).
 - **L5** — Usuario: «pero usa deepseek lpm». Desde T3 en adelante la implementación va por subagentes (DeepSeek). Requiere abrir la sesión de Gentle Shell dentro de `academic-insights/`, porque los subagentes escritores solo arrancan si la carpeta de la sesión es un repo Git.
+- **L6** — Pedido: «Retomá el proyecto: leé odd/tasks/academic-insights.md y seguí desde T3. Delegá la implementación en subagentes (DeepSeek); vos solo orquestás y verificás. Al terminar, creá el repo público en GitHub y subilo.» Convenciones para los workers: API pública en español como en T1–T2 (docstrings y claves de diccionarios/columnas en español), funciones puras que reciben un `DataFrame` (de `load_subject`/`load_all`) y devuelven `DataFrame`/`dict`; los gráficos (T8) viven en `src/academic_insights/charts.py` y devuelven figuras Plotly; tests en `tests/test_<módulo>.py` contra los CSV reales.
+- **L7** — Evidencia T3–T5, T7 (workers DeepSeek, verificado por el orquestador: suite 46 passed). Desvío std G3: Matemática 4,58 > Portugués 3,23. Portugués: r(G1,G3)=0,83; r(ausencias,G3)=−0,09 con ceros incluidos. Ojo: el grupo «0 ausencias» en Matemática tiene media 8,4 porque concentra a los G3=0 (no rindieron) → los hallazgos de ausencias deben calcularse excluyendo G3=0. Modelos Portugués: R² sin G1/G2 ≈ 0,16–0,18, con G1/G2 ≈ 0,84–0,85. Slice: rama `feat/analysis`, 4 commits (~709 líneas).
+- **L8** — Evidencia T6, T8, T9: suite 71 passed; dashboard arranca (health ok, verificado en navegador); notebook ejecuta sin errores; IDs de specs quitados del texto público. ASSESS RDD sobre `main..feat/analysis`: riesgo medium, review no debida. Risk: none (módulos nuevos, sin contratos ni datos persistidos). Entrega: merge fast-forward a `main` y repo público `academic-insights` en GitHub. Pendiente del usuario: capturas en `docs/img/`.
