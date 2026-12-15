@@ -107,18 +107,21 @@ academic-insights/
 
 ## Capturas
 
-Las imágenes las agrega el usuario en `docs/img/`. Por ahora son marcadores de
-posición, listos para reemplazar:
+**Diccionario de variables y filtros.** La barra lateral filtra por asignatura, escuela, sexo y edad, y por defecto excluye a quienes tienen nota final 0.
 
-- `docs/img/dashboard.png` — vista general del dashboard.
-- `docs/img/correlaciones.png` — matrices de correlación Pearson y Spearman.
-- `docs/img/grupos.png` — comparación por nivel de asistencia.
+![Diccionario de variables en el dashboard](docs/img/diccionario.png)
 
-<!-- Descomentar cuando existan las imágenes:
-![Vista general del dashboard](docs/img/dashboard.png)
-![Matriz de correlación](docs/img/correlaciones.png)
-![Comparación de grupos](docs/img/grupos.png)
--->
+**Horas de estudio y nota final (Matemática).** Cada punto es un estudiante; el título informa el r de Pearson (0,13: asociación débil).
+
+![Diagrama de dispersión de horas de estudio y nota final](docs/img/dispersion.png)
+
+**Nota final según nivel de asistencia.** Mediana y rango intercuartílico por grupo.
+
+![Boxplot de la nota final por nivel de asistencia](docs/img/boxplot-asistencia.png)
+
+**Porcentaje de aprobados según nivel de asistencia.** Baja de 84,4 % (0 ausencias) a 54,5 % (más de 15). Es una asociación, no una relación causal.
+
+![Porcentaje de aprobados por nivel de asistencia](docs/img/aprobados-asistencia.png)
 
 ## Limitaciones metodológicas
 

@@ -28,7 +28,7 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 3. Modo: el agente escribe có
 | T6 | Hallazgos respaldados por evidencia (`findings.py`) | S7 | agente | hecha (10 tests) | `17875a4`, `aa71519` |
 | T7 | Extensión ML con y sin G1/G2 (`model.py`) | S8 | agente | hecha (9 tests) | `91e4514` |
 | T8 | Gráficos y dashboard Streamlit | S2, S6, S10 | agente | hecha (13+2 tests) | `59e5d00`, `aa71519` |
-| T9 | Notebook EDA, README, limitaciones, capturas | S9, S10 | agente + usuario | hecha; capturas pendientes del usuario | `5e0eac7` |
+| T9 | Notebook EDA, README, limitaciones, capturas | S9, S10 | agente + usuario | hecha | `5e0eac7`, capturas en commit siguiente |
 
 ## Log
 
@@ -40,3 +40,4 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 3. Modo: el agente escribe có
 - **L6** — Pedido: «Retomá el proyecto: leé odd/tasks/academic-insights.md y seguí desde T3. Delegá la implementación en subagentes (DeepSeek); vos solo orquestás y verificás. Al terminar, creá el repo público en GitHub y subilo.» Convenciones para los workers: API pública en español como en T1–T2 (docstrings y claves de diccionarios/columnas en español), funciones puras que reciben un `DataFrame` (de `load_subject`/`load_all`) y devuelven `DataFrame`/`dict`; los gráficos (T8) viven en `src/academic_insights/charts.py` y devuelven figuras Plotly; tests en `tests/test_<módulo>.py` contra los CSV reales.
 - **L7** — Evidencia T3–T5, T7 (workers DeepSeek, verificado por el orquestador: suite 46 passed). Desvío std G3: Matemática 4,58 > Portugués 3,23. Portugués: r(G1,G3)=0,83; r(ausencias,G3)=−0,09 con ceros incluidos. Ojo: el grupo «0 ausencias» en Matemática tiene media 8,4 porque concentra a los G3=0 (no rindieron) → los hallazgos de ausencias deben calcularse excluyendo G3=0. Modelos Portugués: R² sin G1/G2 ≈ 0,16–0,18, con G1/G2 ≈ 0,84–0,85. Slice: rama `feat/analysis`, 4 commits (~709 líneas).
 - **L8** — Evidencia T6, T8, T9: suite 71 passed; dashboard arranca (health ok, verificado en navegador); notebook ejecuta sin errores; IDs de specs quitados del texto público. ASSESS RDD sobre `main..feat/analysis`: riesgo medium, review no debida. Risk: none (módulos nuevos, sin contratos ni datos persistidos). Entrega: merge fast-forward a `main` y repo público `academic-insights` en GitHub. Pendiente del usuario: capturas en `docs/img/`.
+- **L9** — Usuario: «fijate ahi puse las capturas». 4 capturas en `docs/img/` (dispersión, boxplot y % aprobados por asistencia, diccionario), renombradas y enlazadas en el README. La captura del diccionario muestra «(S3)» porque se tomó con una versión anterior del dashboard; el código actual ya no lo tiene.

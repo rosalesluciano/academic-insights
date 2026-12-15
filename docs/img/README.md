@@ -1,1 +1,1 @@
-Carpeta para las capturas del dashboard. Ver la sección «Capturas» del README.
+Capturas del dashboard enlazadas en la sección «Capturas» del README.
