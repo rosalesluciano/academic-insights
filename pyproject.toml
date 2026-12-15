@@ -1,0 +1,30 @@
+[project]
+name = "academic-insights"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rosalesluciano", email = "333931535+rosalesluciano@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "streamlit>=1.68.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+    "pytest>=9.2.0",
+]
